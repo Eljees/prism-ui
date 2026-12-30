@@ -22,4 +22,15 @@ export function initTabs(root=document){
       t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%list.length;if(e.key==='ArrowLeft')j=(i-1+list.length)%list.length;if(j!==null){e.preventDefault();select(list[j])}})});
   });
 }
-export function init(){initTheme();initTabs()}
+function dismissTooltips(event){
+  if(event.key==='Escape')document.querySelectorAll('.pr-tooltip:is(:hover,:focus-within)').forEach(tip=>tip.setAttribute('data-pr-dismissed',''));
+}
+function resetTooltip(event){event.currentTarget.removeAttribute('data-pr-dismissed')}
+export function init(){
+  initTheme();initTabs();
+  document.addEventListener('keydown',dismissTooltips);
+  document.querySelectorAll('.pr-tooltip').forEach(tip=>{
+    tip.addEventListener('pointerenter',resetTooltip);
+    tip.addEventListener('focusin',resetTooltip);
+  });
+}
